@@ -1,6 +1,10 @@
 # tubes-strukdat
-Program inventory untuk mengelola item berdasarkan kategori seperti inventory pada game monster hunter
-Fitur =
+Nama : Christian Ernesto Lie
+Nim : 103042680101
+
+Program inventory untuk mengelola item berdasarkan kategori seperti inventory pada game monster hunter.
+
+Fitur :
 - Cek inventory untuk melihat isi inventory
 - Tambah item untuk menambahkan item
 - Hapus item untuk megnhapus item
@@ -8,10 +12,12 @@ Fitur =
 - Upgrade item untuk mengupgrade item
 - Equip item untuk memakai item
 - Lihat log untuk menampilkan riwayat aktivitas
-Struktur data =
+  
+Struktur data :
 Multi linked list untuk kategori dan item
 Queue untuk Log
-Cara menjalankan program
+
+Cara menjalankan program :
 - Download atau copy semua file  dari git ini kecuali readme
 - Compile program
 - lalu run program
