@@ -13,6 +13,7 @@ int main() {
              << "4. Cari item\n"
              << "5. Upgrade item\n"
              << "6. Equip item\n"
+             << "7. Lihat log\n"
              << "0. Keluar\n";
         pilih = bacaAngka("Pilih: ");
 
@@ -43,6 +44,7 @@ int main() {
             Kategori* k = pilihKategori();
             if (k) equipItem(k, bacaTeks("Nama item: "));
         }
+        else if (pilih == 7) tampilLog();
     } while (pilih != 0);
 
     return 0;

@@ -23,6 +23,13 @@ struct Kategori {
     Kategori* next;
 };
 
+struct LogNode {
+    string aktivitas;
+    LogNode* next;
+};
+
+extern LogNode* depanLog;
+extern LogNode* belakangLog;
 extern Kategori* head;
 
 void tambahKategori(const string& nama, const string& label);
@@ -39,5 +46,7 @@ string bacaTeks(const string& prompt);
 int bacaAngka(const string& prompt);
 Kategori* pilihKategori();
 void isiInventoryAwal();
+void enqueueLog(const string& aktivitas);
+void tampilLog();
 
 #endif

@@ -1,6 +1,8 @@
 #include "inventory.h"
 
 Kategori* head = nullptr;
+LogNode* depanLog = nullptr;
+LogNode* belakangLog = nullptr;
 
 void tambahKategori(const string& nama, const string& label) {
     Kategori* k = new Kategori{nama, label, "", nullptr, nullptr};
@@ -36,7 +38,7 @@ void tambahItem(Kategori* k, const string& nama, int stat, int berat) {
         return;
     }
     if (totalBerat() + berat > MAX_BERAT) {
-        cout << "Gagal! Inventory penuh." << totalBerat()
+        cout << "gagal inventory penuh." << totalBerat()
              << "/" << MAX_BERAT << ", item butuh " << berat << ".\n";
         return;
     }
@@ -49,6 +51,7 @@ void tambahItem(Kategori* k, const string& nama, int stat, int berat) {
     }
     cout << "[+] " << nama << " ditambahkan ke " << k->nama
          << " (" << k->statLabel << " " << stat << ", berat " << berat << ").\n";
+    enqueueLog("Tambah " + nama + " ke " + k->nama);
 }
 
 void hapusItem(Kategori* k, const string& nama) {
@@ -63,6 +66,7 @@ void hapusItem(Kategori* k, const string& nama) {
         cout << "Item sedang dipakai, Terlepas\n";
     }
     cout << "[-] " << nama << " dihapus dari " << k->nama << ".\n";
+    enqueueLog("Hapus " + nama + " dari " + k->nama);
     delete cur;
 }
 
@@ -73,6 +77,7 @@ void upgradeItem(Item* it, const string& label) {
     cout << "Upgrade " << it->nama << ":\n"
          << "Level  : " << lvLama << " -> " << it->level << "\n"
          << "    " << label << " : " << statLama << " -> " << it->stat << "\n";
+    enqueueLog("Upgrade " + it->nama + " ke Lv " + to_string(it->level));
 }
 
 void equipItem(Kategori* k, const string& nama) {
@@ -85,6 +90,7 @@ void equipItem(Kategori* k, const string& nama) {
     if (k->equippedName == nama) { cout << "[!] Item sudah dipakai.\n"; return; }
     k->equippedName = nama;
     cout << "[E] " << nama << " dipakai di slot " << k->nama << ".\n";
+    enqueueLog("Equip " + nama + " di " + k->nama);
 }
 
 void cariItem(const string& nama) {
@@ -100,6 +106,7 @@ void cariItem(const string& nama) {
         }
     }
     if (!ketemu) cout << "Item '" << nama << "' tidak ada di inventory.\n";
+    enqueueLog("Cari " + nama);
 }
 
 void tampilInventory() {
@@ -148,4 +155,20 @@ void isiInventoryAwal() {
     tambahItem(cariKategori("Senjata"), "Panah", 15, 6);
     tambahItem(cariKategori("Armor"), "BajuBesi", 12, 15);
     tambahItem(cariKategori("Consumable"), "Potion", 30, 1);
+}
+void enqueueLog(const string& aktivitas) {
+    LogNode* baru = new LogNode{aktivitas, nullptr};
+    if (!depanLog) depanLog = belakangLog = baru;
+    else {
+        belakangLog->next = baru;
+        belakangLog = baru;
+    }
+}
+
+void tampilLog() {
+    if (!depanLog) { cout << "Log kosong.\n"; return; }
+    cout << "Log\n";
+    int no = 1;
+    for (LogNode* p = depanLog; p; p = p->next)
+        cout << no++ << ". " << p->aktivitas << "\n";
 }
